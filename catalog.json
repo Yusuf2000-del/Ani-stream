@@ -1,0 +1,10 @@
+[
+  {"id":"demo-1","title":"The Last Horizon","type":"movie","year":2025,"rating":8.4,"overview":"A remote expedition discovers a signal that changes humanity’s understanding of the stars.","poster":"","backdrop":"","featured":true},
+  {"id":"demo-2","title":"Neon Ronin","type":"anime","year":2024,"rating":9.1,"overview":"A wandering swordsman navigates a city where memories are traded like currency.","poster":"","featured":true},
+  {"id":"demo-3","title":"Beyond the Blue","type":"movie","year":2023,"rating":7.9,"overview":"Two strangers set out across a changing coastline to find a place they can call home."},
+  {"id":"demo-4","title":"Skybound Academy","type":"anime","year":2025,"rating":8.7,"overview":"New students train to protect floating cities from the storms beyond the clouds."},
+  {"id":"demo-5","title":"Midnight Protocol","type":"movie","year":2024,"rating":8.1,"overview":"A cybersecurity analyst uncovers a conspiracy hidden inside a citywide network."},
+  {"id":"demo-6","title":"Echoes of Summer","type":"anime","year":2022,"rating":8.5,"overview":"A quiet musician finds a forgotten melody that connects three generations."},
+  {"id":"demo-7","title":"Wild Frontier","type":"movie","year":2021,"rating":7.6,"overview":"A rescue team crosses an unforgiving wilderness after a communications blackout."},
+  {"id":"demo-8","title":"Orbit Breakers","type":"anime","year":2025,"rating":8.9,"overview":"A rookie pilot joins an unlikely crew defending the edge of inhabited space."}
+]
