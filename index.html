@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <title>MOVIE-BOX V3 | Movies & Anime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">M</span>
+    MOVIE<span>BOX</span>
+    <small>V3</small>
+  </a>
+
+  <nav class="desktop-nav">
+    <a class="nav-link active" href="#" data-view="home">Discover</a>
+    <a class="nav-link" href="#" data-view="movies">Movies</a>
+    <a class="nav-link" href="#" data-view="anime">Anime</a>
+    <a class="nav-link" href="#" data-view="watchlist">My List</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="search-toggle">⌕</button>
+    <button class="avatar" id="account-btn">Sign in</button>
+    <button class="menu-btn" id="menu-btn">☰</button>
+  </div>
+</header>
+
+<div class="search-wrap hidden" id="search-wrap">
+  <input id="search-input" placeholder="Search movies and anime...">
+  <button id="search-clear">Clear</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">YOUR ENTERTAINMENT DESTINATION</p>
+      <h1>Discover.<br>Watch.<br><span>Enjoy.</span></h1>
+      <p class="hero-copy">
+        Explore movies and anime, discover new favourites
+        and build your personal watchlist.
+      </p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="document.getElementById('catalog-grid').scrollIntoView({behavior:'smooth'})">
+          Explore library →
+        </button>
+        <button class="secondary-btn" onclick="document.getElementById('account-btn').click()">
+          Sign in
+        </button>
+      </div>
+      <p class="hero-note">MOVIE-BOX V3 · MOVIES & ANIME</p>
+    </div>
+    <div class="hero-art">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="hero-stamp">MB<br>V3</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="toolbar">
+      <div>
+        <p class="eyebrow">EXPLORE YOUR LIBRARY</p>
+        <h2 id="section-title">Discover</h2>
+      </div>
+      <div class="filters">
+        <select id="type-filter">
+          <option value="all">All types</option>
+          <option value="movie">Movies</option>
+          <option value="anime">Anime</option>
+        </select>
+        <select id="sort-filter">
+          <option value="popular">Popular</option>
+          <option value="rating">Top rated</option>
+          <option value="newest">Newest</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="status" id="status">Connecting to your library...</p>
+    <p class="muted" id="connection-note"></p>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-icon">⌕</div>
+      <h3>No titles found</h3>
+      <p>Try another search or category.</p>
+      <button class="secondary-btn" id="reset-filters">Reset filters</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>MOVIE-BOX V3</strong>
+  <span>Discover your next favourite.</span>
+  <p>© <span id="year"></span> MOVIE-BOX. All rights reserved.</p>
+</footer>
+
+<dialog class="modal auth-modal" id="auth-dialog">
+  <button class="close-btn" data-close="auth-dialog">×</button>
+  <p class="eyebrow">YOUR ACCOUNT</p>
+  <h2 id="auth-title">Welcome back</h2>
+  <p class="muted" id="auth-description">Sign in to continue.</p>
+
+  <form id="auth-form">
+    <label>Email
+      <input type="email" id="auth-email" required>
+    </label>
+    <label>Password
+      <input type="password" id="auth-password" minlength="6" required>
+    </label>
+    <p class="form-message" id="auth-message"></p>
+    <button class="primary-btn full" id="auth-submit" type="submit">Sign in</button>
+  </form>
+  <button class="text-btn" id="auth-switch">Create an account</button>
+</dialog>
+
+<dialog class="modal" id="detail-dialog">
+  <button class="close-btn" data-close="detail-dialog">×</button>
+  <div id="detail-content"></div>
+</dialog>
+
+<dialog class="modal player-modal" id="player-dialog">
+  <button class="close-btn" data-close="player-dialog">×</button>
+  <div id="player-content"></div>
+</dialog>
+
+<dialog class="modal admin-modal" id="admin-dialog">
+  <button class="close-btn" data-close="admin-dialog">×</button>
+  <p class="eyebrow">CONTENT MANAGEMENT</p>
+  <h2>Admin Panel</h2>
+  <p class="muted">Publish authorized movies and anime.</p>
+
+  <form id="admin-form">
+    <label>Title
+      <input name="title" required>
+    </label>
+    <label>Type
+      <select name="type">
+        <option value="movie">Movie</option>
+        <option value="anime">Anime</option>
+      </select>
+    </label>
+    <div class="form-row">
+      <label>Release year
+        <input name="year" type="number">
+      </label>
+      <label>Rating
+        <input name="rating" type="number" min="0" max="10" step="0.1">
+      </label>
+    </div>
+    <label>Poster image URL
+      <input name="poster" type="url">
+    </label>
+    <label>Backdrop image URL
+      <input name="backdrop" type="url">
+    </label>
+    <label>Description
+      <textarea name="overview" rows="4"></textarea>
+    </label>
+    <label>Licensed playback URL
+      <input name="playbackUrl" type="url" placeholder="https://...">
+    </label>
+    <p class="form-message" id="admin-message"></p>
+    <button class="primary-btn full" type="submit">Publish title</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
