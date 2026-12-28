@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10"><meta name="description" content="MOVIE-BOX — discover movies and anime.">
+  <title>MOVIE-BOX V3</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">M</span>MOVIE<span>BOX</span><small>V3</small></a>
+    <nav class="desktop-nav"><a href="#home" class="nav-link active" data-view="home">Home</a><a href="#movies" class="nav-link" data-view="movies">Movies</a><a href="#anime" class="nav-link" data-view="anime">Anime</a><a href="#watchlist" class="nav-link" data-view="watchlist">My List</a></nav>
+    <div class="top-actions"><button class="icon-btn" id="search-toggle" aria-label="Search">⌕</button><button class="avatar" id="account-btn">Sign in</button><button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button></div>
+  </header>
+  <div class="search-wrap hidden" id="search-wrap"><input id="search-input" type="search" placeholder="Search movies and anime..."><button id="search-clear">✕</button></div>
+  <main id="app">
+    <section class="hero" id="hero"><div class="hero-content"><p class="eyebrow">YOUR NEXT FAVORITE IS HERE</p><h1>Stories worth<br><span>staying up for.</span></h1><p class="hero-copy">Explore movies and anime, build your watchlist and pick up where you left off.</p><div class="hero-actions"><a class="primary-btn" href="#movies">Explore titles <span>→</span></a><a class="secondary-btn" href="#watchlist">My watchlist</a></div><p class="hero-note" id="connection-note">Connect Firebase to sync your account and library.</p></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-stamp">STREAM<br>YOUR<br>STORY</div></div></section>
+    <section class="toolbar"><div><p class="eyebrow">THE COLLECTION</p><h2 id="section-title">Discover</h2></div><div class="filters"><select id="type-filter" aria-label="Content type"><option value="all">All content</option><option value="movie">Movies</option><option value="anime">Anime</option></select><select id="sort-filter" aria-label="Sort titles"><option value="popular">Featured</option><option value="rating">Top rated</option><option value="newest">Newest</option><option value="az">A–Z</option></select></div></section>
+    <div id="status" class="status">Loading catalogue…</div>
+    <section class="catalog-grid" id="catalog-grid" aria-live="polite"></section>
+    <section class="empty-state hidden" id="empty-state"><div class="empty-icon">✦</div><h3>No titles found</h3><p>Try another search or category.</p><button class="secondary-btn" id="reset-filters">Clear filters</button></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">M</span>MOVIE<span>BOX</span><small>V3</small></a><p>Discover boldly. Watch responsibly.</p><span>© <span id="year"></span> MOVIE-BOX</span></footer>
+
+  <dialog id="detail-dialog" class="modal"><button class="close-btn" data-close="detail-dialog">✕</button><div id="detail-content"></div></dialog>
+  <dialog id="auth-dialog" class="modal auth-modal"><button class="close-btn" data-close="auth-dialog">✕</button><p class="eyebrow">YOUR MOVIE-BOX</p><h2 id="auth-title">Welcome back</h2><p class="muted" id="auth-description">Sign in to sync your watchlist across devices.</p><form id="auth-form"><label>Email<input id="auth-email" type="email" autocomplete="email" required></label><label>Password<input id="auth-password" type="password" minlength="6" autocomplete="current-password" required></label><button class="primary-btn full" id="auth-submit">Sign in</button></form><button class="text-btn" id="auth-switch">Create an account</button><p class="form-message" id="auth-message"></p></dialog>
+  <dialog id="admin-dialog" class="modal admin-modal"><button class="close-btn" data-close="admin-dialog">✕</button><p class="eyebrow">CONTENT MANAGEMENT</p><h2>Add a title</h2><form id="admin-form"><label>Title<input name="title" required maxlength="120"></label><div class="form-row"><label>Type<select name="type"><option value="movie">Movie</option><option value="anime">Anime</option></select></label><label>Release year<input name="year" type="number" min="1900" max="2100"></label></div><label>Poster image URL<input name="poster" type="url" placeholder="https://…"></label><label>Backdrop image URL<input name="backdrop" type="url" placeholder="https://…"></label><label>Short description<textarea name="overview" rows="3" maxlength="600"></textarea></label><label>Rating (0–10)<input name="rating" type="number" min="0" max="10" step="0.1"></label><label>Licensed playback URL <span class="muted">(optional; only content you are authorized to stream)</span><input name="playbackUrl" type="url" placeholder="https://your-authorized-player…"></label><button class="primary-btn full">Publish title</button></form><p class="form-message" id="admin-message"></p></dialog>
+  <dialog id="player-dialog" class="modal player-modal"><button class="close-btn" data-close="player-dialog">✕</button><div id="player-content"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
