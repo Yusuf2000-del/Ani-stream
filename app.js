@@ -6,12 +6,12 @@ import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWith
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyBGzUu5ZcB_2rtExIN20TKE-c-GjDXdpG0',
-  authDomain: 'movie-box-v3-2c753.firebaseapp.com',
-  projectId: 'movie-box-v3-2c753',
-  storageBucket: 'movie-box-v3-2c753.firebasestorage.app',
-  messagingSenderId: '107414834631',
-  appId: '1:107414834631:web:64f8f56d3825dfd5505de2'
+  apiKey: 'YOUR_FIREBASE_API_KEY',
+  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+  projectId: 'YOUR_PROJECT_ID',
+  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
+  appId: 'YOUR_FIREBASE_APP_ID'
 };
 
 const $ = (s) => document.querySelector(s);

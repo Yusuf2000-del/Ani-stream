@@ -1,0 +1,21 @@
+MOVIE-BOX V3 — FOUR-SECTION ADMIN DASHBOARD
+Files:
+- app.js (updated: admin account opens admin.html)
+- admin.html (Overview, Movie Management, User Management, Settings)
+- firestore.rules (admin-only activity log permissions)
+
+INSTALL ON GITHUB (Android):
+1. Open https://github.com/Yusuf2000-del/Ani-stream
+2. Open app.js, tap Edit, replace all contents with this package's app.js, Commit changes.
+3. Return to the repository, choose Add file > Upload files, upload admin.html, Commit changes.
+4. Open firestore.rules, tap Edit, replace all contents with this package's firestore.rules, Commit changes.
+5. Wait for Vercel to redeploy, then open https://ani-stream-mauve.vercel.app/ and sign in with your admin account.
+6. Open the account menu. Admin accounts are sent to admin.html.
+
+IMPORTANT:
+- Do not replace index.html or styles.css.
+- Firebase project in these files is movie-box-v3-2c753.
+- To grant admin: Firebase Console > Authentication > Users: copy UID. Firestore Database > Data: open/create users collection, create/open document whose ID is exactly that UID, set email (string) and role (string) = admin. Sign out and sign in again.
+- Role changes are deliberately done in Firebase Console, not by a browser button, so ordinary users cannot promote themselves.
+- Activity logging needs the adminActivity rule included in firestore.rules.
+- Video files are not uploaded/hosted here. Add only HTTPS playback URLs for content you are authorized to distribute.

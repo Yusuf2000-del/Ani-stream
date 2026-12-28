@@ -26,5 +26,11 @@ service cloud.firestore {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }
+
+    // Admin-only audit trail. Users cannot write or alter activity records.
+    match /adminActivity/{activityId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
   }
 }

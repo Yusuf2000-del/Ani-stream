@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOVIE-BOX V3 | Admin</title>
+<style>
+:root{--bg:#080d0b;--panel:#101916;--panel2:#14211b;--line:#23352b;--green:#35f28a;--muted:#91a69a;--text:#eef8f1;--danger:#ff6b72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#10251a 0,transparent 38%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#0a110e;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-weight:900;font-size:19px;letter-spacing:.4px;margin:5px 10px 35px}.brand b{color:var(--green)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin:24px 10px 10px}
+nav{display:grid;gap:8px}nav button{background:transparent;border:1px solid transparent;color:#b7c8bd;text-align:left;padding:13px 14px;border-radius:11px}nav button.active,nav button:hover{background:#12251a;border-color:#244b34;color:var(--green)}
+.sidefoot{position:absolute;bottom:22px;left:22px;right:22px;color:var(--muted);font-size:12px;line-height:1.7}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}.top h1{font-size:28px;margin:6px 0}.muted{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#142019;color:var(--text);padding:10px 14px;border-radius:9px}.btn.primary{background:var(--green);border-color:var(--green);color:#06130b;font-weight:800}.btn.danger{color:#ff8a90;border-color:#63333a}
+.panel{background:linear-gradient(145deg,#111c16,#0d1511);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:30px;margin-top:9px}.stat small{color:var(--green)}
+.section{display:none}.section.active{display:block}.section h2{font-size:20px;margin:0 0 16px}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+label{display:block;color:#b6c8bc;font-size:13px;margin:11px 0 6px}input,select,textarea{width:100%;background:#09110d;border:1px solid #2a4032;color:var(--text);border-radius:8px;padding:11px}textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.pill{color:var(--green);background:#153321;border-radius:30px;padding:4px 9px;font-size:11px}
+.rowbtn{display:flex;gap:6px}.rowbtn button{padding:6px 9px;font-size:12px}.empty{padding:22px;text-align:center;color:var(--muted)}
+.notice{border:1px solid #3a573f;background:#102218;color:#b8d8c3;padding:13px;border-radius:10px;line-height:1.55;font-size:13px}.message{margin-top:10px;color:var(--green);font-size:13px;min-height:18px}
+body.light{--bg:#eef4ef;--panel:#fff;--panel2:#f5faf6;--line:#d4e1d7;--text:#122219;--muted:#627568}body.light aside{background:#f8fcf9}body.light .panel,body.light .stat{background:#fff}body.light input,body.light select,body.light textarea{background:#f7fbf8;color:#14251a}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{height:auto;position:relative;padding:14px}.brand{margin:5px 8px 12px}.tag,.sidefoot{display:none}nav{grid-template-columns:repeat(4,1fr)}nav button{text-align:center;padding:10px 4px;font-size:12px}main{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:430px){.top{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.stats strong{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand">MOVIE-<b>BOX</b> <span style="color:var(--green)">V3</span></div>
+  <div class="tag">ADMINISTRATION</div>
+  <nav>
+    <button class="active" data-tab="overview">▦ Overview</button>
+    <button data-tab="movies">▣ Movies</button>
+    <button data-tab="users">♙ Users</button>
+    <button data-tab="settings">⚙ Settings</button>
+  </nav>
+  <div class="sidefoot">MOVIE-BOX V3<br>Administrator workspace<br><span id="signed-email">Checking account…</span></div>
+</aside>
+<main>
+  <header class="top"><div><div class="eyebrow">CONTROL CENTER</div><h1 id="page-title">Dashboard overview</h1><div class="muted">Manage your catalogue and members.</div></div>
+  <div class="actions"><button class="btn" id="theme-toggle">☼ Theme</button><button class="btn" id="site-btn">View website ↗</button><button class="btn danger" id="logout">Sign out</button></div></header>
+
+  <section class="section active" id="overview">
+    <div class="stats">
+      <div class="stat"><span>Total titles</span><strong id="total-count">—</strong><small>Movies + anime</small></div>
+      <div class="stat"><span>Movies</span><strong id="movie-count">—</strong><small>Film catalogue</small></div>
+      <div class="stat"><span>Anime</span><strong id="anime-count">—</strong><small>Anime catalogue</small></div>
+      <div class="stat"><span>Registered users</span><strong id="user-count">—</strong><small>Member profiles</small></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>Quick actions</h2><div class="actions"><button class="btn primary" data-go="movies">＋ Add a title</button><button class="btn" data-go="users">View users</button></div><p class="muted">Publish titles, update catalogue details, and review registered accounts.</p></div>
+      <div class="panel"><h2>Recent admin activity</h2><div id="activity-list" class="muted">Loading activity…</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="movies">
+    <div class="grid2">
+      <div class="panel">
+        <h2 id="movie-form-title">Add a movie or anime</h2>
+        <form id="movie-form">
+          <input type="hidden" id="edit-id">
+          <div class="formgrid">
+            <div class="wide"><label for="title">Title *</label><input id="title" required maxlength="120" placeholder="Movie or anime title"></div>
+            <div><label for="type">Type</label><select id="type"><option value="movie">Movie</option><option value="anime">Anime</option></select></div>
+            <div><label for="year">Release year</label><input id="year" type="number" min="1900" max="2100" placeholder="2026"></div>
+            <div><label for="rating">Rating (0–10)</label><input id="rating" type="number" min="0" max="10" step=".1" value="0"></div>
+            <div><label for="poster">Poster image URL</label><input id="poster" type="url" placeholder="https://…"></div>
+            <div class="wide"><label for="backdrop">Backdrop image URL</label><input id="backdrop" type="url" placeholder="https://…"></div>
+            <div class="wide"><label for="overview-text">Description</label><textarea id="overview-text" placeholder="Short description"></textarea></div>
+            <div class="wide"><label for="playback">Licensed playback URL (optional)</label><input id="playback" type="url" placeholder="https://…"></div>
+          </div>
+          <div class="actions" style="margin-top:14px"><button class="btn primary" type="submit" id="save-title">Publish title</button><button class="btn" type="button" id="cancel-edit">Clear</button></div>
+          <div class="message" id="movie-message"></div>
+        </form>
+      </div>
+      <div class="panel"><h2>Catalogue notes</h2><div class="notice">Only add movies, episodes, trailers or streams that you own or are authorized to distribute. Playback links must use HTTPS. This dashboard stores title details and URLs; it does not upload or host video files.</div><p class="muted">Editing and deleting titles requires administrator access in Firestore rules.</p></div>
+    </div>
+    <div class="panel"><h2>Published titles</h2><div class="tablewrap"><table><thead><tr><th>Title</th><th>Type</th><th>Year</th><th>Rating</th><th>Actions</th></tr></thead><tbody id="title-rows"><tr><td colspan="5" class="empty">Loading titles…</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="users">
+    <div class="panel"><h2>Registered users</h2><p class="muted">User profiles stored in Firestore. Use the UID to identify the matching Authentication account.</p><div class="tablewrap"><table><thead><tr><th>Email</th><th>Role</th><th>UID</th><th>Joined</th><th>Action</th></tr></thead><tbody id="user-rows"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody></table></div><div class="message" id="user-message"></div></div>
+    <div class="panel"><h2>Secure role management</h2><div class="notice"><b>Admin role changes are protected.</b> This browser dashboard will not let a user promote themselves or change roles through public client code. To grant or remove an admin role, use Firebase Console → Authentication → Users to copy the account UID, then Firestore Database → Data → <code>users</code> → matching UID document → edit <code>role</code> to the string <code>admin</code> or <code>user</code>. Sign out and sign back in after changing a role.</div></div>
+  </section>
+
+  <section class="section" id="settings">
+    <div class="grid2">
+      <div class="panel"><h2>Appearance</h2><label for="theme-select">Dashboard theme</label><select id="theme-select"><option value="dark">Dark neon</option><option value="light">Light</option></select><p class="muted">Saved on this browser only.</p></div>
+      <div class="panel"><h2>Site information</h2><label>Site name</label><input value="MOVIE-BOX V3" readonly><label>Firebase project</label><input id="project-id" readonly><label>Signed-in administrator</label><input id="admin-email" readonly></div>
+    </div>
+    <div class="panel"><h2>Connection status</h2><div id="connection-status" class="muted">Checking Firebase…</div></div>
+  </section>
+</main>
+</div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const firebaseConfig={apiKey:"AIzaSyBGzUu5ZcB_2rtExIN20TKE-c-GjDXdpG0",authDomain:"movie-box-v3-2c753.firebaseapp.com",projectId:"movie-box-v3-2c753",storageBucket:"movie-box-v3-2c753.firebasestorage.app",messagingSenderId:"107414834631",appId:"1:107414834631:web:64f8f56d3825dfd5505de2"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);let currentUser=null,titles=[];
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function note(id,msg){$(id).textContent=msg}
+function go(tab){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));$('#page-title').textContent=({overview:'Dashboard overview',movies:'Movie management',users:'User management',settings:'Settings'})[tab]}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#site-btn').onclick=()=>location.href='./';
+$('#logout').onclick=async()=>{await signOut(auth);location.href='./'};
+const savedTheme=localStorage.getItem('mb-admin-theme')||'dark';document.body.classList.toggle('light',savedTheme==='light');$('#theme-select').value=savedTheme;
+function setTheme(v){document.body.classList.toggle('light',v==='light');$('#theme-select').value=v;localStorage.setItem('mb-admin-theme',v)}
+$('#theme-toggle').onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');$('#theme-select').onchange=e=>setTheme(e.target.value);
+$('#project-id').value=firebaseConfig.projectId;
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.href='./';return}
+ currentUser=user;$('#signed-email').textContent=user.email||user.uid;$('#admin-email').value=user.email||'';
+ try{const profile=await getDoc(doc(db,'users',user.uid));if(!profile.exists()||profile.data().role!=='admin'){alert('Administrator access required.');location.href='./';return}
+ $('#connection-status').textContent='Connected to Firebase Authentication and Cloud Firestore.';
+ await Promise.all([loadTitles(),loadUsers(),loadActivity()]);
+ }catch(e){console.error(e);$('#connection-status').textContent='Firebase error: '+e.message;alert('Could not load admin data. Check Firestore rules.')}
+});
+async function loadTitles(){const snap=await getDocs(query(collection(db,'titles'),orderBy('createdAt','desc')));titles=snap.docs.map(d=>({id:d.id,...d.data()}));$('#total-count').textContent=titles.length;$('#movie-count').textContent=titles.filter(x=>x.type==='movie').length;$('#anime-count').textContent=titles.filter(x=>x.type==='anime').length;renderTitles()}
+function renderTitles(){$('#title-rows').innerHTML=titles.length?titles.map(x=>`<tr><td>${safe(x.title)}</td><td><span class="pill">${safe(x.type||'movie')}</span></td><td>${safe(x.year||'—')}</td><td>${safe(x.rating??'—')}</td><td><div class="rowbtn"><button class="btn" data-edit="${safe(x.id)}">Edit</button><button class="btn danger" data-delete="${safe(x.id)}">Delete</button></div></td></tr>`).join():'<tr><td colspan="5" class="empty">No titles yet. Add your first title above.</td></tr>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editTitle(b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removeTitle(b.dataset.delete))}
+function editTitle(id){const x=titles.find(t=>t.id===id);if(!x)return;$('#edit-id').value=id;$('#title').value=x.title||'';$('#type').value=x.type||'movie';$('#year').value=x.year||'';$('#rating').value=x.rating??0;$('#poster').value=x.poster||'';$('#backdrop').value=x.backdrop||'';$('#overview-text').value=x.overview||'';$('#playback').value=x.playbackUrl||'';$('#movie-form-title').textContent='Edit title';$('#save-title').textContent='Save changes';window.scrollTo({top:0,behavior:'smooth'})}
+function clearForm(){$('#movie-form').reset();$('#edit-id').value='';$('#rating').value=0;$('#movie-form-title').textContent='Add a movie or anime';$('#save-title').textContent='Publish title'}
+$('#cancel-edit').onclick=clearForm;
+async function audit(action,title){try{await addDoc(collection(db,'adminActivity'),{action,title:title||'',by:currentUser.email||currentUser.uid,uid:currentUser.uid,createdAt:serverTimestamp()})}catch(e){console.warn('Activity log was not saved:',e.message)}}
+$('#movie-form').onsubmit=async e=>{e.preventDefault();const id=$('#edit-id').value;const data={title:$('#title').value.trim(),type:$('#type').value,year:Number($('#year').value)||null,rating:Number($('#rating').value)||0,poster:$('#poster').value.trim(),backdrop:$('#backdrop').value.trim(),overview:$('#overview-text').value.trim(),playbackUrl:$('#playback').value.trim()};
+ if(!data.title)return note('#movie-message','Enter a title.');if(data.playbackUrl&&!data.playbackUrl.startsWith('https://'))return note('#movie-message','Playback URL must start with https://');
+ try{if(id){await updateDoc(doc(db,'titles',id),data);await audit('Updated title',data.title);note('#movie-message','Title updated successfully.')}else{data.createdAt=serverTimestamp();await addDoc(collection(db,'titles'),data);await audit('Published title',data.title);note('#movie-message','Title published successfully.')}clearForm();await loadTitles();await loadActivity()}catch(err){note('#movie-message','Error: '+err.message)}};
+async function removeTitle(id){const x=titles.find(t=>t.id===id);if(!x||!confirm('Delete "'+x.title+'" permanently?'))return;try{await deleteDoc(doc(db,'titles',id));await audit('Deleted title',x.title);await loadTitles();await loadActivity()}catch(e){alert('Delete failed: '+e.message)}}
+async function loadUsers(){const snap=await getDocs(collection(db,'users'));const users=snap.docs.map(d=>({id:d.id,...d.data()}));$('#user-count').textContent=users.length;$('#user-rows').innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.email||'No email')}</td><td><span class="pill">${safe(u.role||'user')}</span></td><td title="${safe(u.id)}">${safe(u.id.slice(0,12))}…</td><td>${u.createdAt?.toDate?safe(u.createdAt.toDate().toLocaleDateString()):'—'}</td><td><button class="btn" data-copy="${safe(u.id)}">Copy UID</button></td></tr>`).join():'<tr><td colspan="5" class="empty">No user profiles found.</td></tr>';document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.dataset.copy);note('#user-message','UID copied. Use it in Firebase Console to manage roles.')})}
+async function loadActivity(){try{const snap=await getDocs(query(collection(db,'adminActivity'),orderBy('createdAt','desc'),limit(8)));const rows=snap.docs.map(d=>d.data());$('#activity-list').innerHTML=rows.length?rows.map(a=>`<p style="margin:10px 0;border-bottom:1px solid var(--line);padding-bottom:9px"><b>${safe(a.action)}</b> · ${safe(a.title)}<br><small>${safe(a.by||'Admin')} · ${a.createdAt?.toDate?safe(a.createdAt.toDate().toLocaleString()):'just now'}</small></p>`).join():'No activity recorded yet.'}catch(e){$('#activity-list').textContent='Activity log unavailable. Check adminActivity Firestore rules.'}}
+</script>
+</body></html>
